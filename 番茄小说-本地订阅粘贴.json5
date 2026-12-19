@@ -40,6 +40,30 @@
       ],
       rules: [
         {
+          fastQuery: true,
+          matches:
+            '@[(name$="ImageView" || getChild(0).name$="ImageView") && desc!="back_unfold"][clickable=true][visibleToUser=true][width<102 && height<102] <n [childCount>1] >(2,3) [text*="查看" || text$="优惠" || text^="立即" || text^="马上" || text*="参与" || text*="参加" || text*="免费" || text^="领" || text$="金币"][!(text="查看下载" || text="立即播放")][text.length<10]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/12908734',
+            'https://i.gkd.li/i/18138903',
+            'https://i.gkd.li/i/21623147',
+            'https://i.gkd.li/i/14622531',
+            'https://i.gkd.li/i/25174203',
+            'https://i.gkd.li/i/26347335',
+            'https://i.gkd.li/i/13520314',
+            'https://i.gkd.li/i/24706223',
+            'https://i.gkd.li/i/14548657',
+            'https://i.gkd.li/i/14810480',
+            'https://i.gkd.li/i/31328323',
+          ],
+          excludeSnapshotUrls: [
+            'https://i.gkd.li/i/28821485',
+            'https://i.gkd.li/i/31111672',
+            'https://i.gkd.li/i/32085481',
+            'https://i.gkd.li/i/35098348',
+          ],
+        },
+        {
           matches: '@[clickable=true] TextView[text="关闭此条广告"]',
           snapshotUrls: 'https://i.gkd.li/i/14540281',
         },
@@ -109,17 +133,70 @@
           ],
         },
         {
+          // 短视频广告: 工具栏无【反馈】控件时按相对坐标点击【反馈】
+          key: 3,
+          name: '短视频广告-坐标点击[反馈]',
+          position: {
+            left: 'width * 0.77',
+            top: 'height * 0.64',
+          },
+          anyMatches: [
+            '@ViewGroup[visibleToUser=true][height<150][width=prev.width] < [childCount=2] <(2,3) FrameLayout[childCount<4] >7 [vid="ttlive_player_render_view"]',
+            '@ViewGroup[visibleToUser=true][height<150][width=prev.width] -2 [index=0] < FrameLayout[childCount<5] >7 [vid="ttlive_player_render_view"]',
+          ],
+          snapshotUrls: [
+            'https://i.gkd.li/i/27706770',
+            'https://i.gkd.li/i/28834344',
+            'https://i.gkd.li/i/32435385',
+            'https://i.gkd.li/i/34807130',
+          ],
+        },
+        {
+          // 右下角通用关闭图标
+          key: 4,
+          fastQuery: true,
+          matches:
+            '@[id=null][visibleToUser=true][width<121 && height<121][childCount<2][left>prev.width.div(10).times(9)][top>prev.height.div(8).times(7)] <<n [vid="root_view"]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/28781063',
+            'https://i.gkd.li/i/28781061',
+            'https://i.gkd.li/i/24189900',
+            'https://i.gkd.li/i/24205810',
+            'https://i.gkd.li/i/28800387',
+          ],
+        },
+        {
+          // 「播放全集」浮层右上角的关闭图标
+          key: 5,
+          fastQuery: true,
+          matches:
+            '@ImageView[visibleToUser=true][width<100][right>parent.right.minus(100)] <n [vid="root_view"] >2 [text="播放全集"][focusable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/34167862',
+        },
+        {
           preKeys: [
             0,
             1,
             2,
+            3,
+            4,
+            5,
           ],
           name: '点击【不感兴趣】/【关闭此广告】',
           fastQuery: true,
-          matches: '[text="不感兴趣" || text="关闭此广告"]',
+          anyMatches: [
+            '@[clickable=true] > [text="不感兴趣" || text^="关闭此" || text="关闭本次展示"]',
+            '[text="不感兴趣" || text^="关闭此" || text="关闭本次展示"][clickable=true]',
+          ],
           snapshotUrls: [
             'https://i.gkd.li/i/13520219',
             'https://i.gkd.li/i/24189605',
+            'https://i.gkd.li/i/13816454',
+            'https://i.gkd.li/i/14913207',
+            'https://i.gkd.li/i/24128392',
+            'https://i.gkd.li/i/14540281',
+            'https://i.gkd.li/i/32435735',
+            'https://i.gkd.li/i/34167884',
           ],
         },
       ],
@@ -144,7 +221,16 @@
         {
           fastQuery: true,
           matches: '@ImageView[clickable=true][visibleToUser=true] +5 [text="领取限时福利"]',
-          snapshotUrls: 'https://i.gkd.li/i/14430326',
+          snapshotUrls: [
+            'https://i.gkd.li/i/14430326',
+            'https://i.gkd.li/i/14969861',
+          ],
+        },
+        {
+          // 全屏视频广告下方带【关闭】文字按钮的布局
+          fastQuery: true,
+          matches: 'TextureView < FrameLayout + FrameLayout > TextView[text="关闭"][clickable=true][visibleToUser=true]',
+          snapshotUrls: 'https://i.gkd.li/i/34167893',
         },
         {
           // 全屏视频广告(awemevideo)右上角的关闭按钮, 基于相对坐标点击 (快照 i/23621776)
@@ -180,6 +266,26 @@
           matches: '[id="android:id/content"] > FrameLayout[childCount=1] > RelativeLayout[childCount=1] >2 ImageView[id!=null][clickable=true]',
           snapshotUrls: 'https://i.gkd.li/import/12716506',
         },
+        {
+          // 新版悬浮广告: 关闭图标带 desc="Close Button"
+          fastQuery: true,
+          matches:
+            '@ImageView[desc="Close Button"][clickable=true][visibleToUser=true] <2 View < View < View < View < * < [id="android:id/content"]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/28907537',
+            'https://i.gkd.li/i/34167774',
+          ],
+        },
+        {
+          // 「领取」类悬浮挂件右上角的 x
+          fastQuery: true,
+          matches:
+            '@ImageView[clickable=true][visibleToUser=true] + ViewGroup[vid="root_view"] >n [text$="领取"][visibleToUser=true]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/31327606',
+            'https://i.gkd.li/i/31410963',
+          ],
+        },
       ],
       enable: true,
     },
@@ -207,8 +313,15 @@
           key: 0,
           name: '电商惊喜券',
           fastQuery: true,
-          matches: '@LynxFlattenUI[id=null][text=""][clickable=true] - [text="去逛商城"] -4 [text$="电商惊喜券"]',
-          snapshotUrls: 'https://i.gkd.li/i/12910159',
+          anyMatches: [
+            '@LynxFlattenUI[id=null][text=""][clickable=true] - [text="去逛商城"] -4 [text$="电商惊喜券"]',
+            // 新版 Compose 布局的惊喜券弹窗
+            '@ImageView[desc="dialog_close_icon"][clickable=true][visibleToUser=true] <n View[getChild(1).text="惊喜电商券即将失效"] < ComposeView < FrameLayout < [id="android:id/content"]',
+          ],
+          snapshotUrls: [
+            'https://i.gkd.li/i/12910159',
+            'https://i.gkd.li/i/34167848',
+          ],
         },
         {
           key: 1,
@@ -231,6 +344,14 @@
           matches: '@LynxFlattenUI[clickable=true][visibleToUser=true][text=""] -27 FlattenUIText[text^="立即签到"]',
           snapshotUrls: 'https://i.gkd.li/i/15223416',
         },
+        {
+          // 金币奖励弹窗
+          key: 4,
+          name: '金币奖励弹窗',
+          fastQuery: true,
+          matches: '@ImageView[desc*="close"] <n View < View <2 View < ComposeView < [id="android:id/content"]',
+          snapshotUrls: 'https://i.gkd.li/i/35824585',
+        },
       ],
       enable: true,
     },
@@ -249,7 +370,10 @@
             '.pages.main.MainFragmentActivity',
           ],
           matches: '@[text="以后再说"] + [text="优先体验"]',
-          snapshotUrls: 'https://i.gkd.li/i/12716477',
+          snapshotUrls: [
+            'https://i.gkd.li/i/12716477',
+            'https://i.gkd.li/i/18175292',
+          ],
         },
       ],
       enable: true,
@@ -307,6 +431,27 @@
             'https://i.gkd.li/i/21589667',
           ],
         },
+        {
+          // 小说阅读页内的通知权限弹窗
+          key: 1,
+          name: '小说阅读页',
+          activityIds: '.reader.ui.ReaderActivity',
+          matches: [
+            '[text="开启推送提醒" || text="开启推送通知"][visibleToUser=true]',
+            '[text="取消"][visibleToUser=true]',
+          ],
+          snapshotUrls: [
+            'https://i.gkd.li/i/27190449',
+            'https://i.gkd.li/i/35578824',
+          ],
+        },
+        {
+          // 新版 Compose 弹窗的【暂不开启】
+          key: 2,
+          matches:
+            'TextView[text="暂不开启"] < @[clickable=true] <n View < View < ComposeView < * < * < [id="android:id/content"]',
+          snapshotUrls: 'https://i.gkd.li/i/33832486',
+        },
       ],
       enable: true,
     },
@@ -317,17 +462,42 @@
       rules: [
         {
           key: 0,
+          name: '①隔10秒点击右上角[x]关闭',
           fastQuery: true,
           actionDelay: 10000,
           activityIds: 'com.ss.android.excitingvideo.ExcitingVideoActivity',
           matches: '@ImageView[width<40 && height<40] <n ViewGroup <(4,5) ViewGroup < FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
-          snapshotUrls: 'https://i.gkd.li/i/24689154',
+          snapshotUrls: [
+            'https://i.gkd.li/i/24689154',
+            'https://i.gkd.li/i/24688948',
+            'https://i.gkd.li/i/24689141',
+            'https://i.gkd.li/i/24689202',
+          ],
         },
         {
+          // 已得奖励后的关闭按钮(desc 含「关闭」且不含倒计时秒数)
           key: 1,
+          name: '②已得奖励-点击[x]关闭',
+          activityIds: 'com.ss.android.excitingvideo.ExcitingVideoActivity',
+          matches: '@ImageView < ViewGroup[desc*="关闭" && desc!*="秒"]',
+          position: {
+            left: 'width * 0.5',
+            top: 'width * 0.5',
+          },
+          snapshotUrls: [
+            'https://i.gkd.li/i/26530262',
+            'https://i.gkd.li/i/26530263',
+          ],
+          excludeSnapshotUrls: 'https://i.gkd.li/i/26528931',
+        },
+        {
+          // 奖励弹窗的【继续观看】按相对坐标点击
+          key: 20,
           preKeys: [
             0,
+            1,
           ],
+          name: '③坐标点击[继续观看]',
           fastQuery: true,
           actionDelay: 500,
           position: {
@@ -335,8 +505,13 @@
             bottom: 'width * 0.3182',
           },
           activityIds: 'com.ss.android.excitingvideo.ExcitingVideoActivity',
-          matches: 'ImageView[childCount=0] < @ViewGroup[childCount=1][width>600 && height>600] <3 FrameLayout < FrameLayout < FrameLayout < FrameLayout < FrameLayout < [id="android:id/content"]',
-          snapshotUrls: 'https://i.gkd.li/i/24689140',
+          matches: 'ImageView - @ViewGroup[childCount=1][width>600 && height>600][getChild(0).name$="ImageView"] -(1,2) ScrollView',
+          snapshotUrls: [
+            'https://i.gkd.li/i/24689140',
+            'https://i.gkd.li/i/24689143',
+            'https://i.gkd.li/i/24689393',
+            'https://i.gkd.li/i/28378131',
+          ],
         },
         {
           key: 99,
